@@ -95,7 +95,7 @@ tz-02-kofeynya-zerno7/
 4. Отправить заявку с `contacts.html` — строка появится в таблице, в DebugView придёт `generate_lead`. Метки берутся из адреса, а не из полей формы; повторная отправка с тем же `request_id` возвращает ошибку и вторую строку не создаёт.
 5. Проверить тест на главной: во всех вопросах первый вариант — показывается курс «Бариста с нуля» и кнопка записи, в DebugView приходит `quiz_complete` с `quiz_result`.
 6. Открыть дашборд DataLens по ссылке из таблицы «Ссылки»: на нём реестр заявок со строкой `paid`, графики по статусам и источникам и UTM-реестр из 13 строк. Данные — снимок листов на 16.12.2026, живой связи с таблицей нет.
-7. Открыть ManyChat → Automation: у сценария «Auto-send links in DM» в статусе LIVE счётчик Sends 1 и Unique Contacts 1, а в Contacts — контакт `user2coffee` со способом подписки Instagram. Это след живого сообщения «кофе» со второго аккаунта; снимки — `screens/instagram/`.
+7. Открыть ManyChat → Automation: у сценария «Auto-send links in DM» в статусе LIVE счётчик Sends 1 и Unique Contacts 1, а в Contacts — контакт `user2coffee` со способом подписки Instagram. Сам диалог — в Inbox → Closed chats: строка `user2coffee`, слово «кофе», срабатывание автоматизации и ответ со ссылкой и кнопкой. Это след живого сообщения «кофе» со второго аккаунта; снимки — `screens/instagram/`.
 8. Сделать любой коммит в `main` и открыть https://github.com/kruStrip/tz-02-kofeynya-zerno7/actions/workflows/deploy.yml — запустится workflow «Деплой на Vercel», а в Vercel появится production-сборка с этим хешем.
 
 ## Статус приёмки (раздел 10 ТЗ)
