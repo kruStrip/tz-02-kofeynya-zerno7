@@ -56,7 +56,7 @@
 .course-card .arrow{position:absolute;right:20px;top:20px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.85rem;transition:background .2s,color .2s}
 .course-card:hover .arrow{background:var(--coffee);color:var(--cream);border-color:var(--coffee)}
 .course-card--accent{background:var(--coffee);color:var(--cream);border-color:var(--coffee)}
-.course-card--accent .num,.course-card--accent p,.course-card--accent .price small{color:rgba(246,239,230,.72)}
+.course-card--accent .num,.course-card--accent p,.course-card--accent .price small{color:rgba(246,239,230,.84)}
 .course-card--accent .price{color:var(--cream)}
 .course-card--accent .arrow{border-color:rgba(246,239,230,.4)}
 
