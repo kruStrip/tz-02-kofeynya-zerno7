@@ -62,11 +62,11 @@
 - Значения параметров обрезаются до 100 символов.
 - В GA4 не уходят имя, телефон и e-mail — ни в параметрах, ни в адресе страницы. В адресе может быть только `request_id` вида `REQ-UUID`.
 - `generate_lead` не отправляется, пока приёмник не ответил `ok: true`. При ошибке сервера уходит `form_error` с `error_type=server`.
-- Отладочный режим `debug_mode` включается только на время проверки и перед сдачей выключается.
+- Параметр `debug_mode` боевой тег не передаёт: `analytics.js` добавляет его к своим событиям только при `?debug_mode=1`, поэтому отладочная пометка не остаётся в обычном трафике. Автоматические события расширенной статистики такой пометки не получают и в DebugView не показываются.
 
 ## Как проверялось
 
-Проверка шла на боевом адресе `https://zerno7.vercel.app` в обычном Chrome с включённым `?debug_mode=1`. Одиннадцать событий пойманы в GA4 DebugView и сохранены со снимками имени события и раскрытых параметров:
+Проверка шла на боевом адресе `https://zerno7.vercel.app` в обычном Chrome с включённым `?debug_mode=1`. Все четырнадцать программируемых событий пойманы в GA4 DebugView и сохранены со снимками имени события и раскрытых параметров:
 
 | Событие | Что раскрыто на снимке | Файл |
 |---|---|---|
@@ -82,9 +82,13 @@
 | `quiz_complete` | `quiz_result = barista_basic` | `screens/ga4/quiz_complete.png` |
 | `map_open` | `map_service = yandex` | `screens/ga4/map_open.png` |
 | `menu_filter` | `filter_value = coffee` | `screens/ga4/menu_filter.png` |
+| `cta_click` | `button_name = hero_signup` | `screens/ga4/cta_click.png` |
+| `contact_click` | `contact_type = phone` (два нажатия: 13:51:34 и 13:51:59) | `screens/ga4/contact_click.png` |
+| `promo_copy` | `promo_code = LATTE10` | `screens/ga4/promo_copy.png` |
+| `gallery_view` | `photo_index = 1` | `screens/ga4/gallery_view.png` |
 
-В DebugView за проверки прошло 16 событий, включая повторные `bean_view` и `form_error`. Список пользовательских параметров в Admin — `screens/ga4/custom-definitions.png` (7 из 7).
+В DebugView за проверки прошли все четырнадцать программируемых событий, включая повторные `contact_click`, `bean_view` и `form_error`. Список пользовательских параметров в Admin — `screens/ga4/custom-definitions.png` (7 из 7).
 
 Отказ приёмника проверен специально: в скрытое поле `request_id` подставлено значение `REQ-0000`, которое не проходит проверку формата на стороне Apps Script. Приёмник ответил `{"ok":false,...}`, вторая строка в таблице не появилась, а форма показала ошибку и отправила `form_error` с `error_type = server` — тем самым ветка «сервер не принял заявку» проверена не на словах, а событием (`screens/leads/server-error.png`, `screens/ga4/form_error-server.png`).
 
-Автоматические события (`page_view`, `scroll`, `click`, `file_download`, `form_start`, `form_submit`) отдельными снимками не фиксировались: DebugView показывает их без ручной настройки, а отчёт Realtime на момент сдачи ещё не наполнился. Это ограничение отмечено в README.
+Автоматические события (`page_view`, `scroll`, `click`, `file_download`, `form_start`, `form_submit`) включены в потоке: на снимке `screens/ga4/enhanced-measurement.png` видно «Отслеживание: Просмотры страниц, Прокрутка, Исходящие клики, Ещё 4». Но в DebugView они не появляются, и это не отключённая статистика. Боевой тег инициализируется как `gtag('config','G-JMRJJ0PF76')` без параметра `debug_mode`; `js/analytics.js` добавляет `debug_mode` только к параметрам своих событий при `?debug_mode=1`. Автоматические хиты расширенной статистики такой пометки не получают, уходят без `_dbg`, и DebugView их не показывает. Поэтому отдельные снимки для шести автоматических событий не сделаны: их подтверждает настройка потока, а отчёты по ним появятся после обработки данных.
