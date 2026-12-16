@@ -46,7 +46,7 @@
 | Пять каналов различимы в таблице | `vk` 2, `instagram` 1, `telegram` 1, `direct` 1 |
 | Одна заявка доведена до целевого `paid`, вторая закрыта как `lost` | лист `leads`: «Приёмка ТЗ-02/2026» — `contacted → prepaid → paid`, «Демо-заявка: Команда» — `lost`; снимки `screens/leads/status-contacted.png`, `status-prepaid.png`, `status-paid.png`, `status-lost.png` |
 | `paid` виден в отчёте, а не только в таблице | дашборд DataLens «ЗЕРНО 7 — заявки и UTM»: заявка «Приёмка ТЗ-02/2026» стоит в реестре заявок и попадает в столбец `paid` на графике статусов; UTM-реестр на дашборде содержит все 13 строк |
-| Автоответ ManyChat отвечает на живое сообщение | в ManyChat у сценария «Auto-send links in DM» — Sends 1, Unique Contacts 1; в Contacts появился `user2coffee` со способом подписки Instagram; снимки `screens/instagram/manychat-live-run.png` и `manychat-contact.png` |
+| Автоответ ManyChat отвечает на живое сообщение | в ManyChat у сценария «Auto-send links in DM» — Sends 1, Unique Contacts 1; в Contacts появился `user2coffee` со способом подписки Instagram; снимки `screens/instagram/manychat-live-run.png` и `manychat-contact.png`. Сам диалог лежит в Inbox → Closed chats: «user2coffee sent a DM with a keyword / кофе», «Automation Auto-send links in DM was triggered», ответ со ссылкой `utm_source=instagram&utm_medium=dm&utm_campaign=barista_dec_2026` и кнопкой «Хочу на пробное 🔥» |
 
 ## Чего в записке нет и почему
 
