@@ -2,13 +2,13 @@
 
 Ресурс: **«ЗЕРНО 7 — сайт»**, поток `https://zerno7.vercel.app`, идентификатор **G-JMRJJ0PF76**. Часовой пояс GMT+03:00, валюта — рубль.
 
-Все программируемые события — 14 штук — проходят через один файл `js/analytics.js`. Прямых вызовов `gtag('event', …)` в других файлах нет: `form.js` и `site.js` обращаются к `window.Zerno7Analytics.track`, а разметка описывает кнопки атрибутами `data-event` и `data-*`. Шесть событий собирает расширенная статистика GA4 без кода.
+Все программируемые события проходят через один файл `js/analytics.js`. Прямых вызовов `gtag('event', …)` в других файлах нет: `form.js` и `site.js` обращаются к `window.Zerno7Analytics.track`, а разметка описывает кнопки атрибутами `data-event` и `data-*`. Шесть событий собирает расширенная статистика GA4 без кода.
 
 ## Как устроена отправка
 
 1. В `<head>` каждой страницы стоит тег `gtag.js` с `G-JMRJJ0PF76`.
-2. `js/analytics.js` вешает делегированный обработчик клика на `document` (`строка 40`). Он ищет ближайший элемент с `[data-event]`, берёт имя события из `data-event`, а остальные `data-*` превращает в параметры: `data-button-name` → `button_name`, `data-page-section` → `page_section`.
-3. Значения обрезаются до 100 символов, пустые не отправляются (`строки 12–21`).
+2. `js/analytics.js` вешает делегированный обработчик клика на `document` (`строка 78`). Он ищет ближайший элемент с `[data-event]`, берёт имя события из `data-event`, а остальные `data-*` превращает в параметры: `data-button-name` → `button_name`, `data-page-section` → `page_section`.
+3. Значения обрезаются до 100 символов, пустые не отправляются (`строки 42–54`).
 4. Для событий, которые нельзя повесить на клик (тест, галерея, фильтр, копирование, ответ сервера), `site.js` и `form.js` вызывают `Zerno7Analytics.track` в нужный момент.
 
 ## События
@@ -21,19 +21,19 @@
 | 4 | `file_download` | Без кода: расширенная статистика | Скачивание PDF с `courses.html` или `latte-guide.html` | `file_name` = `program-barista.pdf`; `file_extension` = `pdf` |
 | 5 | `form_start` | Без кода: расширенная статистика (form interactions) | Первое взаимодействие с формой на `contacts.html` | `form_id` = `lead-form` |
 | 6 | `form_submit` | Без кода: расширенная статистика (form interactions) | Нажатие «Отправить заявку» | `form_id` = `lead-form` |
-| 7 | `generate_lead` | `js/form.js:219` | Только после ответа приёмника `{"ok": true}` | `lead_course` = `barista_basic`; `lead_source` = `instagram` (при пустых метках — `direct`) |
-| 8 | `cta_click` | `js/analytics.js:45` (делегирование); разметка, например `index.html:68` | Клик по любой кнопке записи | `button_name` = `hero_signup`; `page_section` = `hero` |
-| 9 | `view_course` | `js/analytics.js:45`; разметка `index.html:110` | Клик по карточке курса на главной | `course_name` = `latte_art` |
-| 10 | `select_course_date` | `js/site.js:231` (атрибуты кнопки), отправка — `js/analytics.js:45` | Кнопка «Выбрать поток» на `courses.html` | `course_name` = `barista_basic`; `start_date` = `2027-01-13`; `month` = `jan_2027` |
+| 7 | `generate_lead` | `js/form.js:224` | Только после ответа приёмника `{"ok": true}` | `lead_course` = `barista_basic`; `lead_source` = `instagram` (при пустых метках — `direct`) |
+| 8 | `cta_click` | `js/analytics.js:78` (делегирование); разметка, например `index.html:68` | Клик по любой кнопке записи | `button_name` = `hero_signup`; `page_section` = `hero` |
+| 9 | `view_course` | `js/analytics.js:78`; разметка `index.html:110` | Клик по карточке курса на главной | `course_name` = `latte_art` |
+| 10 | `select_course_date` | `js/site.js:244` (отправка), разметка собирается в `js/site.js:231–232` | Кнопка «Выбрать поток» на `courses.html` | `course_name` = `barista_basic`; `start_date` = `2027-01-13`; `month` = `jan_2027` |
 | 11 | `quiz_complete` | `js/site.js:86` | После ответа на 4-й вопрос теста | `quiz_result` = `latte_art` |
 | 12 | `menu_filter` | `js/site.js:175` | Переключение фильтра меню | `filter_value` = `desserts` |
-| 13 | `bean_view` | `js/analytics.js:45`; разметка `beans.html:95` | Клик по карточке сорта | `bean_name` = `Эфиопия Гуджи`; `roast_level` = `light` |
+| 13 | `bean_view` | `js/analytics.js:78`; разметка `beans.html:104` | Клик по карточке сорта | `bean_name` = `Эфиопия Гуджи`; `roast_level` = `light` |
 | 14 | `promo_copy` | `js/site.js:195` | Копирование промокода `LATTE10` | `promo_code` = `LATTE10` |
-| 15 | `contact_click` | `js/analytics.js:45`; разметка `contacts.html:54` | Клик по телефону или e-mail в шапке, контактах, подвале | `contact_type` = `phone`; `page_section` = `header` |
-| 16 | `messenger_click` | `js/analytics.js:45`; разметка `contacts.html:169` | Клик по кнопке Telegram или WhatsApp | `messenger` = `telegram`; `page_section` = `contacts` |
-| 17 | `social_click` | `js/analytics.js:45`; разметка `index.html:313` | Клик по иконке соцсети в подвале или на `thanks.html` | `network` = `vk`; `page_section` = `footer` |
-| 18 | `form_error` | `js/form.js:171` (валидация) и `js/form.js:231` (сервер) | Форма не отправлена из-за ошибки поля или ответа приёмника | `field_name` = `phone` / `form`; `error_type` = `validation` / `server` |
-| 19 | `map_open` | `js/analytics.js:45`; разметка `menu.html:220` | Клик по ссылке на карту | `map_service` = `yandex` |
+| 15 | `contact_click` | `js/analytics.js:78`; разметка `contacts.html:53` | Клик по телефону или e-mail в шапке, контактах, подвале | `contact_type` = `phone`; `page_section` = `header` |
+| 16 | `messenger_click` | `js/analytics.js:78`; разметка `contacts.html:169` | Клик по кнопке Telegram или WhatsApp | `messenger` = `telegram`; `page_section` = `contacts` |
+| 17 | `social_click` | `js/analytics.js:78`; разметка `index.html:313`, `thanks.html:78` | Клик по иконке соцсети в подвале или на `thanks.html` | `network` = `vk`; `page_section` = `footer` |
+| 18 | `form_error` | `js/form.js:171` (валидация) и `js/form.js:238` (сервер) | Форма не отправлена из-за ошибки поля или ответа приёмника | `field_name` = `phone` / `form`; `error_type` = `validation` / `server` |
+| 19 | `map_open` | `js/analytics.js:78`; разметка `menu.html:220` | Клик по ссылке на карту | `map_service` = `yandex` |
 | 20 | `gallery_view` | `js/site.js:132` | Открытие фотографии в галерее на главной | `photo_index` = `3` |
 
 События 19 и 20 — «по выбору», остальные 18 обязательны.
@@ -66,4 +66,25 @@
 
 ## Как проверялось
 
-Каждое событие открыто в GA4 DebugView: снимок с именем события и раскрытыми параметрами лежит в `screens/ga4/<имя>.png`. Для событий с делегированием проверялись разные страницы и кнопки, чтобы параметры не подменялись. Снимки `form_start`, `form_submit`, `file_download`, `scroll`, `click`, `page_view` сделаны из отчёта Realtime, потому что это автоматические события.
+Проверка шла на боевом адресе `https://zerno7.vercel.app` в обычном Chrome с включённым `?debug_mode=1`. Одиннадцать событий пойманы в GA4 DebugView и сохранены со снимками имени события и раскрытых параметров:
+
+| Событие | Что раскрыто на снимке | Файл |
+|---|---|---|
+| `generate_lead` | `lead_course = barista_basic` | `screens/ga4/generate_lead-course.png` |
+| `generate_lead` (заявка с VK) | `lead_source = vk` | `screens/ga4/generate_lead-source.png` |
+| `form_error` (проверка полей) | `field_name = phone`, `error_type = validation` | `screens/ga4/form_error.png` |
+| `form_error` (отказ приёмника) | `field_name = form`, `error_type = server` | `screens/ga4/form_error-server.png` |
+| `messenger_click` | `messenger = telegram`, `page_section = contacts` | `screens/ga4/messenger_click.png` |
+| `select_course_date` | `course_name = barista_basic`, `start_date`, `month` | `screens/ga4/select_course_date.png` |
+| `bean_view` | `bean_name = Колумбия Уила`, `roast_level = medium` | `screens/ga4/bean_view.png` |
+| `social_click` | `network = instagram`, `page_section = footer` | `screens/ga4/social_click.png` |
+| `view_course` | `course_name = barista_basic` | `screens/ga4/view_course.png` |
+| `quiz_complete` | `quiz_result = barista_basic` | `screens/ga4/quiz_complete.png` |
+| `map_open` | `map_service = yandex` | `screens/ga4/map_open.png` |
+| `menu_filter` | `filter_value = coffee` | `screens/ga4/menu_filter.png` |
+
+В DebugView за проверки прошло 16 событий, включая повторные `bean_view` и `form_error`. Список пользовательских параметров в Admin — `screens/ga4/custom-definitions.png` (7 из 7).
+
+Отказ приёмника проверен специально: в скрытое поле `request_id` подставлено значение `REQ-0000`, которое не проходит проверку формата на стороне Apps Script. Приёмник ответил `{"ok":false,...}`, вторая строка в таблице не появилась, а форма показала ошибку и отправила `form_error` с `error_type = server` — тем самым ветка «сервер не принял заявку» проверена не на словах, а событием (`screens/leads/server-error.png`, `screens/ga4/form_error-server.png`).
+
+Автоматические события (`page_view`, `scroll`, `click`, `file_download`, `form_start`, `form_submit`) отдельными снимками не фиксировались: DebugView показывает их без ручной настройки, а отчёт Realtime на момент сдачи ещё не наполнился. Это ограничение отмечено в README.
