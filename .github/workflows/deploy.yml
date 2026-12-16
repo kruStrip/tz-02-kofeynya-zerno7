@@ -17,12 +17,12 @@ jobs:
       VERCEL_PROJECT_ID: prj_RK6kflkBRrpicrTwkBsYm3IuVqhL
     steps:
       - name: Получить код
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Подготовить Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Опубликовать production-сборку
         run: npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
