@@ -46,6 +46,7 @@
 | Пять каналов различимы в таблице | `vk` 2, `instagram` 1, `telegram` 1, `direct` 1 |
 | Одна заявка доведена до целевого `paid`, вторая закрыта как `lost` | лист `leads`: «Приёмка ТЗ-02/2026» — `contacted → prepaid → paid`, «Демо-заявка: Команда» — `lost`; снимки `screens/leads/status-contacted.png`, `status-prepaid.png`, `status-paid.png`, `status-lost.png` |
 | `paid` виден в отчёте, а не только в таблице | дашборд DataLens «ЗЕРНО 7 — заявки и UTM»: заявка «Приёмка ТЗ-02/2026» стоит в реестре заявок и попадает в столбец `paid` на графике статусов; UTM-реестр на дашборде содержит все 13 строк |
+| Автоответ ManyChat отвечает на живое сообщение | в ManyChat у сценария «Auto-send links in DM» — Sends 1, Unique Contacts 1; в Contacts появился `user2coffee` со способом подписки Instagram; снимки `screens/instagram/manychat-live-run.png` и `manychat-contact.png` |
 
 ## Чего в записке нет и почему
 
