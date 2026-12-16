@@ -263,7 +263,7 @@
     if (requestId && requestId.indexOf('REQ-') === 0) {
       requestChip.textContent = requestId;
     } else {
-      requestChip.textContent = 'Номер заявки придёт в SMS';
+      requestChip.textContent = 'Демонстрационный номер заявки';
     }
   }
 

@@ -1,12 +1,11 @@
 /**
- * ЗЕРНО 7 — форма заявки: UTM, request_id, проверка полей и отправка в Apps Script.
+ * ЗЕРНО 7 — учебная форма-макет: UTM, request_id и проверка полей.
+ * Данные никуда не отправляются и не сохраняются — это демонстрация интерфейса.
  * События отправляются только через window.Zerno7Analytics (см. js/analytics.js).
  */
 (function () {
   'use strict';
 
-  // Адрес веб-приложения Apps Script. Публичный, без ключей и паролей.
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlUPY2XdxBMvPPqBJLmfBFlJjQKolSY14q4PFlWDlZ8RZcyIbUYlDgOk53R_9BtTwv/exec';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
   /* ---------- UTM: читаем из адреса и храним в sessionStorage ---------- */
@@ -132,7 +131,7 @@
       errors.push([month, 'Выберите месяц старта.']);
     }
     if (!consent.checked) {
-      errors.push([consent, 'Без согласия на обработку персональных данных заявку отправить нельзя.']);
+      errors.push([consent, 'Без согласия с политикой конфиденциальности заявку отправить нельзя.']);
     }
     return { errors: errors, phone: phoneValue };
   }
@@ -176,83 +175,20 @@
       return;
     }
 
-    var payload = {
-      request_id: requestField ? requestField.value : newRequestId(),
-      name: form.elements.name.value.trim(),
-      phone: checked.phone,
-      email: form.elements.email.value.trim(),
-      course: courseSelect.value,
-      start_month: monthSelect.value,
-      utm_source: utm.utm_source || '',
-      utm_medium: utm.utm_medium || '',
-      utm_campaign: utm.utm_campaign || '',
-      utm_content: utm.utm_content || '',
-      consent: true
-    };
+    // Для демонстрации нужен только номер заявки.
+    // Имя, телефон, почту, курс и источник никуда не передаём и не сохраняем.
+    var demoId = requestField ? requestField.value : newRequestId();
 
     submit.disabled = true;
     var label = submit.textContent;
-    submit.textContent = 'Отправляем…';
-    showStatus('Отправляем заявку. Обычно это занимает несколько секунд.', 'success');
+    submit.textContent = 'Проверяем…';
+    showStatus('Учебная форма: проверяем поля. Данные никуда не отправляются.', 'success');
 
-    fetch(ENDPOINT, {
-      method: 'POST',
-      mode: 'cors',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (response) { return response.json(); })
-      .then(function (data) {
-        if (data && data.duplicate === true) {
-          /* Приёмник уже записал заявку с этим request_id (раздел 6.2, испытание И-05).
-             Вторую строку он не создаёт, поэтому показываем понятный текст без события form_error:
-             ошибки отправки нет, заявка уже принята. Номер меняем, чтобы следующий клик
-             отправлял уже новую заявку. */
-          if (requestField) requestField.value = newRequestId();
-          try { sessionStorage.removeItem('zerno7_request_id'); } catch (e) {}
-          submit.disabled = false;
-          submit.textContent = label;
-          showStatus('Эта заявка уже отправлена — мы её получили. Если нужна ещё одна, проверьте данные и нажмите кнопку снова.', 'error');
-          return;
-        }
-        if (!data || data.ok !== true) {
-          throw new Error((data && data.error) || 'Сервер не принял заявку.');
-        }
-        try {
-          sessionStorage.setItem('zerno7_request_id', payload.request_id);
-          sessionStorage.setItem('zerno7_lead', JSON.stringify({
-            request_id: payload.request_id,
-            course: payload.course,
-            name: payload.name
-          }));
-        } catch (e) {}
-        if (window.Zerno7Analytics) {
-          var goToThanks = function () {
-            if (goToThanks.done) return;
-            goToThanks.done = true;
-            window.location.href = 'thanks.html?request_id=' + encodeURIComponent(payload.request_id);
-          };
-          window.Zerno7Analytics.track('generate_lead', {
-            lead_course: payload.course,
-            lead_source: payload.utm_source || 'direct'
-          }, { event_callback: goToThanks, event_timeout: 2000 });
-          window.setTimeout(goToThanks, 1500);
-        } else {
-          window.location.href = 'thanks.html?request_id=' + encodeURIComponent(payload.request_id);
-        }
-      })
-      .catch(function (error) {
-        submit.disabled = false;
-        submit.textContent = label;
-        showStatus('Не получилось отправить заявку. Проверьте связь и попробуйте ещё раз — данные не потеряны.', 'error');
-        if (window.Zerno7Analytics) {
-          window.Zerno7Analytics.track('form_error', {
-            field_name: 'form',
-            error_type: 'server'
-          });
-        }
-        if (window.console && console.warn) console.warn('Lead send failed:', error.message);
-      });
+    window.setTimeout(function () {
+      submit.disabled = false;
+      submit.textContent = label;
+      showStatus('Это учебная форма-макет: данные никуда не отправлены и не сохранены. Номер демонстрационной заявки: ' + demoId + '.', 'success');
+      if (requestField) requestField.value = newRequestId();
+    }, 700);
   });
 })();
