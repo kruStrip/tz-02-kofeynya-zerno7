@@ -4,3 +4,5 @@ apps-script/
 README.md
 .git/
 .gitignore
+.github/
+.env*

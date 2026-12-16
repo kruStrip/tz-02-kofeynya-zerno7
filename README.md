@@ -7,6 +7,7 @@
 | Что | Ссылка |
 |---|---|
 | Сайт на Vercel | https://zerno7.vercel.app |
+| Автодеплой (GitHub Actions) | https://github.com/kruStrip/tz-02-kofeynya-zerno7/actions/workflows/deploy.yml |
 | Таблица заявок (лист `leads`) | https://docs.google.com/spreadsheets/d/1RjDnizKPHSGV29SjXdyF3VaTtlUSTfQtQ8X-8iLFqYw/edit |
 | Приёмник заявок (Apps Script, проект) | https://script.google.com/home/projects/14ViVDBTUur-nVYB0SOglwu9FGfsoAGAsBQwLITnhglkNry5NnLgbVBc-/edit |
 | Приёмник заявок (веб-приложение `/exec`) | https://script.google.com/macros/s/AKfycbwlUPY2XdxBMvPPqBJLmfBFlJjQKolSY14q4PFlWDlZ8RZcyIbUYlDgOk53R_9BtTwv/exec |
@@ -93,6 +94,7 @@ tz-02-kofeynya-zerno7/
 3. Перейти по короткой ссылке ВКонтакте `https://clck.ru/3Xg9xP` — в адресе появятся `utm_source=vk&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=post_01`.
 4. Отправить заявку с `contacts.html` — строка появится в таблице, в DebugView придёт `generate_lead`. Метки берутся из адреса, а не из полей формы; повторная отправка с тем же `request_id` возвращает ошибку и вторую строку не создаёт.
 5. Проверить тест на главной: во всех вопросах первый вариант — показывается курс «Бариста с нуля» и кнопка записи, в DebugView приходит `quiz_complete` с `quiz_result`.
+6. Сделать любой коммит в `main` и открыть https://github.com/kruStrip/tz-02-kofeynya-zerno7/actions/workflows/deploy.yml — запустится workflow «Деплой на Vercel», а в Vercel появится production-сборка с этим хешем.
 
 ## Статус приёмки (раздел 10 ТЗ)
 
@@ -118,12 +120,12 @@ Lighthouse, мобильный профиль, главная страница �
 
 ## Ограничения
 
-- Сайт на Vercel публикуется из CLI (`vercel --prod`), автодеплой из GitHub не подключён: для привязки репозитория нужен вход в GitHub из интерфейса Vercel, которого у исполнителя нет.
+- Сайт на Vercel публикуется автоматически: пуш в `main` запускает GitHub Actions (`.github/workflows/deploy.yml`), workflow выполняет `vercel deploy --prod` и обновляет `https://zerno7.vercel.app`. Нативное подключение Git-репозитория в панели Vercel не используется: оно требует OAuth-входа в GitHub, которого у исполнителя нет, поэтому выбран GitHub Actions — тот же результат по факту: каждая публикация в `main` становится production-сборкой.
 - GA4 начал собирать данные 16.12.2026, поэтому отчёты за период и ключевые события в интерфейсе появятся через 24–48 часов. До этого программируемые события подтверждены в DebugView, автоматические — настройкой расширенной статистики потока.
 - Публикации в соцсетях, ManyChat и DataLens относятся к этапу 4 и в этом репозитории не выполнены.
 
 ## Итог
 
-Не получилось: подключить автодеплой Vercel из GitHub и зарегистрировать ключевые события в GA4 — интерфейс не даёт добавить событие, пока оно не появилось в отчётах, а токена Admin API нет.
+Не получилось: зарегистрировать ключевые события в GA4 — интерфейс не даёт добавить событие, пока оно не появилось в отчётах, а токена Admin API нет. Автодеплой из GitHub получилось сделать через GitHub Actions, без нативного подключения репозитория в панели Vercel.
 
 Нейросеть использовалась для: первичной вёрстки девяти страниц и текстов, черновика `Code.gs`, подбора изображений Unsplash и формулировок в `docs/prompts.md`; все тексты, метки, события, проверки и правки после генерации сделаны вручную.
