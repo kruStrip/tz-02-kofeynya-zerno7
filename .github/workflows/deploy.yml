@@ -1,0 +1,30 @@
+name: Деплой на Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_eh1einrralGHvimiOagBkR18
+      VERCEL_PROJECT_ID: prj_RK6kflkBRrpicrTwkBsYm3IuVqhL
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Подготовить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Опубликовать production-сборку
+        run: npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
