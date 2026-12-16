@@ -110,7 +110,7 @@ tz-02-kofeynya-zerno7/
 
 ## Проверка качества
 
-Lighthouse, мобильный профиль, главная страница на production (`screens/lighthouse/lighthouse-mobile.html`): Performance 94, Accessibility 100, Best practices 100, SEO 100. LCP 2,2 с, TBT 160 мс, CLS 0.
+Lighthouse, мобильный профиль, главная страница на production (`screens/lighthouse/lighthouse-mobile.html`): Performance 96, Accessibility 100, Best practices 100, SEO 100. LCP 1,9 с, TBT 170 мс, CLS 0.
 
 ## Ограничения
 

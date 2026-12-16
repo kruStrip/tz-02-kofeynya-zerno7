@@ -163,6 +163,8 @@
   .course-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:20px 16px}
+  .hero h1 em{white-space:normal}
+  .hero h1 em::after{display:none}
   .hero-seal{display:none}
   .hero-card{top:auto;bottom:80px;right:10px}
   .quiz-side{padding:24px}
