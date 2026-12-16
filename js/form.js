@@ -204,6 +204,18 @@
     })
       .then(function (response) { return response.json(); })
       .then(function (data) {
+        if (data && data.duplicate === true) {
+          /* Приёмник уже записал заявку с этим request_id (раздел 6.2, испытание И-05).
+             Вторую строку он не создаёт, поэтому показываем понятный текст без события form_error:
+             ошибки отправки нет, заявка уже принята. Номер меняем, чтобы следующий клик
+             отправлял уже новую заявку. */
+          if (requestField) requestField.value = newRequestId();
+          try { sessionStorage.removeItem('zerno7_request_id'); } catch (e) {}
+          submit.disabled = false;
+          submit.textContent = label;
+          showStatus('Эта заявка уже отправлена — мы её получили. Если нужна ещё одна, проверьте данные и нажмите кнопку снова.', 'error');
+          return;
+        }
         if (!data || data.ok !== true) {
           throw new Error((data && data.error) || 'Сервер не принял заявку.');
         }

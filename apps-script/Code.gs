@@ -5,7 +5,8 @@
  * проверяет поля, дописывает строку в лист «leads» таблицы «Zerno7 — Leads»
  * и возвращает {"ok": true} либо {"ok": false, "error": "…"}.
  *
- * Повторная заявка с тем же request_id не создаёт вторую строку.
+ * Повторная заявка с тем же request_id не создаёт вторую строку: приёмник
+ * возвращает {"ok": false, "error": "…", "duplicate": true} (раздел 6.2, И-05).
  * created_at и status = new ставит только этот скрипт.
  *
  * Развёртывание: Extensions → Apps Script → Deploy → New deployment →
@@ -46,8 +47,9 @@ function doPost(e) {
       var sheet = getSheet_();
       var existing = findRow_(sheet, checked.value.request_id);
       if (existing > 0) {
-        // Идемпотентность: та же заявка уже записана — отвечаем успехом.
-        return json_({ ok: true, duplicate: true });
+        // Раздел 6.2 и испытание И-05: вторую строку не пишем и отвечаем ошибкой,
+        // чтобы повторная отправка была видна проверяющему.
+        return json_({ ok: false, error: 'Заявка с таким request_id уже записана.', duplicate: true });
       }
       sheet.appendRow([
         checked.value.request_id,

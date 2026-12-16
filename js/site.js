@@ -228,7 +228,7 @@
         '<h4>' + stream.label + '</h4>' +
         '<span class="stream-seats">' + (stream.seats === 0 ? 'Мест нет — поток закрыт' : 'Свободно мест: ' + stream.seats) + '</span>' +
         '<button class="btn btn--sm btn--wide" type="button"' + (stream.seats === 0 ? ' disabled aria-disabled="true"' : '') +
-        ' data-event="select_course_date" data-course-name="' + stream.course + '" data-start-date="' + stream.date + '"' +
+        ' data-course-name="' + stream.course + '" data-start-date="' + stream.date + '"' +
         ' data-month="' + stream.month + '">' + (stream.seats === 0 ? 'Запись закрыта' : 'Выбрать поток') + '</button>';
       if (stream.seats === 0) {
         card.querySelector('button').textContent = 'Запись закрыта';
@@ -237,7 +237,18 @@
           try {
             sessionStorage.setItem('zerno7_stream', JSON.stringify({ course: stream.course, month: stream.month, date: stream.date }));
           } catch (e) {}
-          window.location.href = 'contacts.html?course=' + stream.course + '&month=' + stream.month;
+          function goToForm() {
+            window.location.href = 'contacts.html?course=' + stream.course + '&month=' + stream.month;
+          }
+          if (window.Zerno7Analytics) {
+            window.Zerno7Analytics.track('select_course_date', {
+              course_name: stream.course,
+              start_date: stream.date,
+              month: stream.month
+            }, { event_callback: goToForm, event_timeout: 1500 });
+          } else {
+            goToForm();
+          }
         });
       }
       streamsBox.appendChild(card);
