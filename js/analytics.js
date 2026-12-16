@@ -9,14 +9,21 @@
   var MEASUREMENT_ID = 'G-JMRJJ0PF76';
 
   // gtag объявлен в <head> каждой страницы до загрузки этого файла.
-  function track(name, params) {
-    if (typeof window.gtag !== 'function') return;
+  // options — необязательные параметры gtag: event_callback, event_timeout.
+  function track(name, params, options) {
+    if (typeof window.gtag !== 'function') {
+      if (options && typeof options.event_callback === 'function') options.event_callback();
+      return;
+    }
     var clean = {};
     Object.keys(params || {}).forEach(function (key) {
       var value = params[key];
       if (value === undefined || value === null || value === '') return;
       clean[key] = String(value).slice(0, 100);
     });
+    if (options) {
+      Object.keys(options).forEach(function (key) { clean[key] = options[key]; });
+    }
     window.gtag('event', name, clean);
   }
 

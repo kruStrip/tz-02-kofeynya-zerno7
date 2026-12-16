@@ -6,7 +6,7 @@
   'use strict';
 
   // Адрес веб-приложения Apps Script. Публичный, без ключей и паролей.
-  var ENDPOINT = 'https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlUPY2XdxBMvPPqBJLmfBFlJjQKolSY14q4PFlWDlZ8RZcyIbUYlDgOk53R_9BtTwv/exec';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
   /* ---------- UTM: читаем из адреса и храним в sessionStorage ---------- */
@@ -216,12 +216,19 @@
           }));
         } catch (e) {}
         if (window.Zerno7Analytics) {
+          var goToThanks = function () {
+            if (goToThanks.done) return;
+            goToThanks.done = true;
+            window.location.href = 'thanks.html?request_id=' + encodeURIComponent(payload.request_id);
+          };
           window.Zerno7Analytics.track('generate_lead', {
             lead_course: payload.course,
             lead_source: payload.utm_source || 'direct'
-          });
+          }, { event_callback: goToThanks, event_timeout: 2000 });
+          window.setTimeout(goToThanks, 1500);
+        } else {
+          window.location.href = 'thanks.html?request_id=' + encodeURIComponent(payload.request_id);
         }
-        window.location.href = 'thanks.html?request_id=' + encodeURIComponent(payload.request_id);
       })
       .catch(function (error) {
         submit.disabled = false;
