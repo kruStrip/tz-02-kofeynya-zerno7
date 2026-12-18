@@ -18,9 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/pages.css">
@@ -117,7 +117,7 @@
 
         <h2>9. Cookies и локальное хранилище</h2>
         <p>Сайт не ставит cookies. Чтобы запомнить UTM-метки до отправки формы и не потерять источник заявки при переходах по страницам, используется sessionStorage — хранилище в браузере посетителя. Эти данные не содержат имени, телефона или почты и исчезают при закрытии вкладки.</p>
-        <p>Сторонних счётчиков и сервисов аналитики на сайте нет: блокировщик статистики на работу формы не влияет.</p>
+        <p>Сторонних счётчиков и сервисов аналитики на сайте нет: блокировщик статистики на работу формы не влияет. Шрифты страниц хранятся на самом сайте, поэтому при загрузке страницы браузер не обращается к серверам Google.</p>
 
         <h2>10. Изменения политики</h2>
         <p>Мы можем обновлять политику: например, если меняется состав данных или подрядчиков. Новая редакция публикуется на этой странице с датой. Продолжение использования сайта после публикации означает согласие с новой редакцией.</p>

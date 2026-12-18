@@ -76,8 +76,9 @@
 tz-02-kofeynya-zerno7/
 ├── index.html courses.html menu.html beans.html latte-guide.html
 ├── contacts.html thanks.html privacy.html 404.html
-├── css/            base.css, components.css, pages.css
+├── css/            base.css, components.css, pages.css, fonts.css
 ├── js/             form.js · site.js
+├── fonts/          Inter и Unbounded, локальные woff2 вместо Google Fonts
 ├── img/            WebP-изображения и OG-обложки
 ├── files/          program-barista.pdf, latte-guide.pdf
 ├── apps-script/    Code.gs — приёмник заявок
@@ -98,7 +99,7 @@ tz-02-kofeynya-zerno7/
 ## Как проверить
 
 1. Открыть https://zerno7.vercel.app на телефоне: девять страниц, меню-гамбургер, нет горизонтальной прокрутки.
-2. Посмотреть исходный код любой страницы: тега `gtag.js` нет, в `<head>` только стили и `js/site.js`; в DevTools → Network нет запросов к `googletagmanager.com` и `google-analytics.com`.
+2. Посмотреть исходный код любой страницы: тега `gtag.js` нет, в `<head>` только локальные стили и `js/site.js`; в DevTools → Network все запросы идут на `zerno7.vercel.app` — к `googletagmanager.com`, `google-analytics.com` и `fonts.googleapis.com` их нет, шрифты лежат в `fonts/`.
 3. Перейти по короткой ссылке ВКонтакте `https://clck.ru/3Xg9xP` — в адресе появятся `utm_source=vk&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=post_01`. Так же разворачивается telegram-ссылка `https://clck.ru/3Xg9y4` — в `index.html` с `utm_source=telegram` и `utm_content=post_01`.
 4. Отправить заявку с `contacts.html` — учебная форма проверит поля и покажет демонстрационный номер `REQ-…`; данные никуда не уходят. UTM-метки сайт берёт из адреса и хранит в `sessionStorage`.
 5. Проверить тест на главной: во всех вопросах первый вариант — показывается курс «Бариста с нуля» и кнопка записи.
