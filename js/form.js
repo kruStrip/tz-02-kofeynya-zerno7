@@ -1,7 +1,7 @@
 /**
  * ЗЕРНО 7 — учебная форма-макет: UTM, request_id и проверка полей.
  * Данные никуда не отправляются и не сохраняются — это демонстрация интерфейса.
- * События отправляются только через window.Zerno7Analytics (см. js/analytics.js).
+ * Счётчиков и внешней аналитики на сайте нет: форма работает только в браузере.
  */
 (function () {
   'use strict';
@@ -166,12 +166,6 @@
       showStatus('Проверьте выделенные поля — заявка пока не отправлена.', 'error');
       var first = checked.errors[0][0];
       if (first && first.focus) first.focus();
-      if (window.Zerno7Analytics) {
-        window.Zerno7Analytics.track('form_error', {
-          field_name: checked.errors[0][0].name,
-          error_type: 'validation'
-        });
-      }
       return;
     }
 
